@@ -1,0 +1,25 @@
+services:
+  calibration:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mocap
+    container_name: mocap
+
+    network_mode: host
+
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_X11_NO_MITSHM=1
+      - XAUTHORITY=/tmp/.docker.xauth
+      - ROS_MASTER_URI=${ROS_MASTER_URI:-http://localhost:11311}
+      - ROS_HOSTNAME=${ROS_HOSTNAME:-localhost}
+
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY:-${HOME}/.Xauthority}:/tmp/.docker.xauth:rw
+      - ~/Desktop/camera_mocap_calibration/:/workspace/catkin_ws/src/mocap/
+      - /dev:/dev
+    privileged: true
+    stdin_open: true
+    tty: true
